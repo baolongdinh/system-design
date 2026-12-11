@@ -83,7 +83,7 @@ Gambetta minh họa cùng hiện tượng ở mức khoảng 200 ms mỗi hành 
 
 ### Slide 6 — Trusting the client feels instant but invites cheats.
 
-*Nguồn: Gabriel Gambetta, “Client-Server Game Architecture” (never trust the client)*
+*Nguồn: Gabriel Gambetta, “Client-Server Game Architecture” (never trust the client) · Hình: Illustration: Antigravity*
 
 Nếu để client tự tính và báo kết quả ("tôi đã bắn trúng Bình"), An thấy phản hồi ngay và phát bắn trúng đúng như An thấy. Instant và Fair đều xanh.
 
@@ -93,9 +93,9 @@ Hai hàng scorecard giờ đỏ ở hai chỗ khác nhau: thiết kế 1 đỏ �
 
 > **→ Slide 7:** Có cách nào lấy được cả "tức thì" lẫn "không gian lận" không?
 
-### Slide 7 — Predict your own input; let the server judge.
+### Slide 7 — Move An now; the server checks the same math later.
 
-*Nguồn: After Gabriel Gambetta, “Client-Side Prediction and Server Reconciliation”*
+*Nguồn: After Gabriel Gambetta, “Client-Side Prediction and Server Reconciliation” · Hình: Inset: Gabriel Gambetta*
 
 Client chạy luôn luật di chuyển cho input của chính An, nên An thấy mình nhúc nhích ngay trong frame hiện tại: 0 ms chờ mạng. Ô Instant xanh.
 
@@ -105,9 +105,9 @@ Khác biệt cốt lõi với slide 6: client gửi **input** ("tôi bấm W"), 
 
 > **→ Slide 8:** Nhưng An bấm liên tục. Khi An đã bấm ba lần mà server mới xác nhận lần đầu, client tin ai?
 
-### Slide 8 — Number inputs, replay the unconfirmed ones.
+### Slide 8 — Server replies are old: replay newer inputs on top.
 
-*Nguồn: Gabriel Gambetta, “Client-Side Prediction and Server Reconciliation”*
+*Nguồn: Gabriel Gambetta, “Client-Side Prediction and Server Reconciliation” · Hình: Inset: Gabriel Gambetta*
 
 Với RTT 40 ms, An bấm lần hai, lần ba trước khi server kịp trả lời lần một. Đây là trường hợp bình thường, không phải sự cố.
 
@@ -119,7 +119,7 @@ Với dân Go: giống một log có sequence number và offset đã commit; rep
 
 > **→ Slide 9:** Prediction lo được chuyển động của An. Còn Bình trên màn hình của An thì sao?
 
-### Slide 9 — Other players arrive in steps, not motion.
+### Slide 9 — Binh arrives in jumps, not motion.
 
 *Hình: Map: Antigravity*
 
@@ -133,7 +133,7 @@ Thêm jitter, một hiện tượng bình thường trên Internet, thì có sna
 
 > **→ Slide 10:** Làm sao hết nhảy cóc mà không phải đoán tương lai?
 
-### Slide 10 — Render 100 ms in the past to look smooth.
+### Slide 10 — Show Binh 100 ms late: delayed, but smooth.
 
 *Nguồn: Valve Developer Wiki: Interpolation (default 2 × 1/20 s); Glenn Fiedler, Snapshot Interpolation (~3× send interval) · Hình: Map: Antigravity*
 
@@ -159,7 +159,7 @@ Không có ai gian lận ở đây. Lỗi nằm ở chỗ server và client đan
 
 > **→ Slide 12:** Làm sao server chấm theo đúng thế giới An đã thấy?
 
-### Slide 12 — Server rewinds to what An saw.
+### Slide 12 — The server rewinds Binh to what An saw.
 
 *Nguồn: Valve Developer Wiki: Lag Compensation (sv_maxunlag 1 s); Gabriel Gambetta, Lag Compensation · Hình: Inset: Valve Developer Wiki*
 
@@ -171,7 +171,7 @@ Server lưu lịch sử vị trí người chơi theo từng tick. Source giữ 
 
 > **→ Slide 13:** Tua lại theo lời client có mở lại lỗ hổng gian lận của slide 6 không?
 
-### Slide 13 — Still inputs only: four goals green.
+### Slide 13 — Four techniques, four green goals.
 
 *Nguồn: Valve Developer Wiki: Lag Compensation (rewind window capped at 1 s)*
 
@@ -211,19 +211,7 @@ Theo công thức của Source, đệm bằng tỉ lệ chia cho tần suất g�
 
 Gợi ý chọn tick theo thể loại: 20–30 Hz cho MOBA hay sinh tồn, 60 cho action, 64–128 cho bắn súng chiến thuật. Đây là đề xuất tổng hợp, không phải tiêu chuẩn.
 
-> **→ Slide 16:** Hai đoạn chờ frame ở hai đầu thanh có co được không?
-
-### Slide 16 — Client frame rate is latency too.
-
-*Nguồn: Frame time = 1000 / FPS; values are illustrative estimates*
-
-Lên 144 FPS thì mỗi frame chỉ còn 6,9 ms, nên mỗi đoạn chờ frame giảm từ khoảng 8 xuống khoảng 3,5 ms, ở cả hai đầu thanh: máy An và máy Bình.
-
-Thanh ví dụ còn khoảng 71 ms. Con số này trùng với số của Riot ở slide sau chỉ là ngẫu nhiên, vì hai phép đo khác nhau.
-
-Backend không điều khiển được FPS của người chơi, nhưng cần biết khoản này để không đổ hết lỗi cho mạng hay cho server.
-
-> **→ Slide 17:** Một studio thật đã đi con đường tick + FPS này thế nào? Riot với Valorant.
+> **→ Slide 16:** Một studio thật đã kéo tick và nhịp gửi lên thế nào? Riot với Valorant.
 
 ### Slide 17 — Riot cut peeker's advantage 141 → ~101 ms.
 
@@ -237,6 +225,18 @@ Peeker's advantage là lợi thế của người lao ra từ góc: họ thấy 
 
 Riot kết bài bằng việc thừa nhận peeker's advantage không thể về 0, và dùng thêm đòn bẩy thiết kế game như map và hình phạt độ chính xác khi di chuyển.
 
+> **→ Slide 17:** Riot chỉ xuống được ~71 ms khi client chạy 144 FPS. Vậy FPS của client cũng là độ trễ?
+
+### Slide 16 — Client frame rate is latency too.
+
+*Nguồn: Frame time = 1000 / FPS; values are illustrative estimates · Hình: Inset: Riot Games*
+
+Lên 144 FPS thì mỗi frame chỉ còn 6,9 ms, nên mỗi đoạn chờ frame giảm từ khoảng 8 xuống khoảng 3,5 ms, ở cả hai đầu thanh: máy An và máy Bình.
+
+Thanh ví dụ còn khoảng 71 ms. Con số này trùng với số ~71 ms của Riot ở slide trước chỉ là ngẫu nhiên, vì hai phép đo khác nhau.
+
+Backend không điều khiển được FPS của người chơi, nhưng cần biết khoản này để không đổ hết lỗi cho mạng hay cho server.
+
 > **→ Slide 18:** Còn hai đoạn "Network" trên thanh: cắt bằng cách nào, với người chơi Việt?
 
 ## Phần 4 — Hạ tầng: region, đường truyền, server, đo đạc (slide 18–22)
@@ -249,11 +249,11 @@ Quốc tế của Việt Nam đi qua 6 tuyến cáp biển, trung bình khoảng
 
 ▸ **Bước 3** — ping Việt Nam → Singapore 30–40 ms trên tuyến tốt và 60–100 ms trên tuyến xấu chỉ là số giai thoại, nói kèm chữ "theo báo cáo người chơi".
 
-▸ **Bước 4** — đề xuất: region chính trong nước (TP.HCM, Hà Nội), Singapore làm hub SEA. Đo theo từng ISP (Viettel, VNPT, FPT) vì peering quan trọng hơn khoảng cách địa lý. Mỗi 10 ms RTT bớt được là bớt 10 ms trên thanh.
+▸ **Bước 4** — đề xuất: region chính trong nước (TP.HCM, Hà Nội), Singapore làm hub SEA. Đo theo từng ISP (Viettel, VNPT, FPT) vì peering quan trọng hơn khoảng cách địa lý. Mỗi 10 ms RTT bớt được là bớt 10 ms trên thanh. Kim đồng hồ góc phải: nếu mỗi chiều mạng còn khoảng 7 ms thay vì 20 ms, thanh ví dụ đi từ khoảng 71 xuống khoảng 45 ms (3,5 + 7 + 4 + 4 + 7 + 16 + 3,5, ước tính).
 
 > **→ Slide 19:** Có nhiều region rồi thì ai quyết một trận chạy ở đâu?
 
-### Slide 19 — Ping every region, then match by latency.
+### Slide 19 — Ping every region, pick the one fair to both.
 
 *Nguồn: Model: AWS GameLift UDP ping beacons; Azure PlayFab QoS beacons*
 
@@ -283,9 +283,9 @@ Studio cỡ vừa nên mua lớp này (Global Accelerator, Cloudflare Spectrum, 
 
 ### Slide 21 — A late tick is latency you added.
 
-*Nguồn: playvalorant.com (patch 5.07 notes); Go Blog (GC guide); pkg.go.dev · Hình: Gopher: Renee French (CC BY 4.0)*
+*Nguồn: playvalorant.com (patch 5.07 notes); Go Blog (GC guide); pkg.go.dev · Hình: Gopher: Renee French (CC BY 4.0) · GC chart: R. L. Hudson, Go blog (CC BY 4.0)*
 
-Đoạn "Tick wait" trên thanh giả định server luôn xong đúng hạn. Tick nào vượt ngân sách 15,6 ms là thêm một đoạn chờ trên thanh, nên vòng lặp tick phải có thời gian ổn định.
+Đoạn "Tick wait" trên thanh giả định server luôn xong đúng hạn. Ở 128 Hz mỗi tick chỉ có 7,8 ms. Tick nào vượt ngân sách đó là thêm một đoạn chờ trên thanh, nên vòng lặp tick phải có thời gian ổn định.
 
 Riot đo "% frame đạt ngân sách 128 Hz" và đạt từ 99,3% trở lên sau patch 5.07. Đây là cách đo nên copy: một con số theo phân phối, không phải trung bình.
 
@@ -301,7 +301,7 @@ Green Tea GC giảm khoảng 10% thời gian GC với nhiều workload. Nói th�
 
 Đo RTT bằng UDP từ phía client, không dùng ICMP, như AWS và Microsoft khuyến nghị.
 
-▸ **Bước 1–2** — trung bình 38 ms trông ổn, nhưng p95 là 85 và p99 là 140 ms (số ví dụ). Báo cáo theo phân vị p50/p95/p99, kèm jitter và % mất gói, cắt theo region × ISP × nền tảng. Riot cũng đặt mục tiêu theo phân phối ("% người chơi dưới X ms").
+▸ **Bước 1–2** — p50 là 38 ms, trông ổn, nhưng p95 là 85 và p99 là 140 ms (số ví dụ). Báo cáo theo phân vị p50/p95/p99, kèm jitter và % mất gói, cắt theo region × ISP × nền tảng. Riot cũng đặt mục tiêu theo phân phối ("% người chơi dưới X ms").
 
 ▸ **Bước 3** — p95 của một ISP tăng vọt thường là tín hiệu sớm của sự cố cáp, nên biến nó thành alert.
 
@@ -325,13 +325,13 @@ Chi tiết trade-off giữa delay và rollback nằm ở phụ lục A5.
 
 > **→ Slide 24:** Nhìn lại scorecard của slide 3 và thanh ngân sách của slide 14: mình đã đi được tới đâu?
 
-### Slide 24 — Four techniques for fairness, three levers for speed.
+### Slide 24 — Four techniques, four goals; three levers for speed.
 
-*Nguồn: All totals are illustrative estimates; Riot: peeker's advantage can't reach zero · Hình: Illustration: Antigravity*
+*Nguồn: All totals are illustrative estimates; Riot: peeker's advantage can't reach zero · Hình: Illustration: Codex (gpt-image)*
 
 Nhìn lại scorecard: prediction và reconciliation cho "tức thì", interpolation cho "mượt", lag compensation cho "công bằng", server authority cho "không gian lận".
 
-▸ **Bước 1–4** — nhìn lại thanh: ba đòn bẩy (nhịp gửi và tick, FPS, vị trí server) kéo ví dụ từ khoảng 190 xuống khoảng 71 ms. Hai đoạn mạng có sọc: phần đó chỉ co khi đặt server gần người chơi và đi backbone tốt.
+▸ **Bước 1–4** — nhìn lại thanh: ba đòn bẩy (nhịp gửi và tick, FPS, vị trí server) kéo ví dụ từ khoảng 190 xuống khoảng 45 ms (ước tính): nhịp gửi và tick đưa về khoảng 80, FPS về khoảng 71, server trong nước về khoảng 45. Hai đoạn mạng có sọc: phần đó chỉ co khi đặt server gần người chơi và đi backbone tốt.
 
 Riot cũng thừa nhận không thể về 0.
 
@@ -353,7 +353,7 @@ Con số "Overwatch giới hạn khoảng 220 ms" chưa kiểm chứng với ngu
 
 ### Slide A2 — Every glitch has a mechanism.
 
-*Nguồn: Epic Games support (Rocket League rubber-banding); Gambetta; Fiedler · Hình: Image: Psyonix / Epic Games*
+*Nguồn: Epic Games support (Rocket League rubber-banding); Gambetta; Fiedler · Hình: Image: Psyonix / Epic Games · Net graphs: Riot Games*
 
 Rubber-banding liên quan trực tiếp đến buffer input của server và việc client bị kéo về vị trí server khi dự đoán sai, theo trang hỗ trợ của Epic cho Rocket League.
 
@@ -371,7 +371,7 @@ Valve không công bố số đo độ trễ nào cho sub-tick, và cộng đồ
 
 ### Slide A4 — Compression: 17.4 Mbps → ~15 kbps at rest.
 
-*Nguồn: Glenn Fiedler, Snapshot Compression (901 cubes @ 60 Hz) · Hình: Image: Glenn Fiedler*
+*Nguồn: Glenn Fiedler, Snapshot Compression (901 cubes @ 60 Hz) · Hình: Image: Glenn Fiedler · Chart: Riot Games*
 
 Các số của Fiedler cho mô phỏng 901 khối lập phương ở 60 Hz: chưa nén khoảng 17,4 Mbps. Smallest-three đưa quaternion từ 128 xuống 29 bit, lượng tử hóa đưa vị trí từ 96 xuống 50 bit.
 
@@ -381,7 +381,7 @@ Delta encoding so với snapshot client đã ack là một bậc độ lớn n�
 
 ### Slide A5 — Input delay hides frames; rollback fixes the rest.
 
-*Nguồn: Infil, SF6 netcode review; Epic Games support (Rocket League input buffer)*
+*Nguồn: Infil, SF6 netcode review; Epic Games support (Rocket League input buffer) · Hình: Diagram: GGPO (MIT)*
 
 Số frame cần che xấp xỉ nửa RTT chia 16,67 ms. Phần đầu che bằng input delay (cả hai bên cùng chậm D frame), phần còn lại sửa bằng rollback.
 
